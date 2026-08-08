@@ -54,15 +54,21 @@ jobs:
         env:
           API_IMAGE: ${{ env.API_IMAGE }}
           WEB_IMAGE: ${{ env.WEB_IMAGE }}
+          EC2_DEPLOY_PATH: ${{ secrets.EC2_DEPLOY_PATH || vars.EC2_DEPLOY_PATH }}
           GHCR_USERNAME: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          envs: API_IMAGE,WEB_IMAGE,GHCR_USERNAME,GHCR_TOKEN
+          envs: API_IMAGE,WEB_IMAGE,EC2_DEPLOY_PATH,GHCR_USERNAME,GHCR_TOKEN
           script: |
-            cd ${{ secrets.EC2_DEPLOY_PATH }}
+            DEPLOY_PATH="${EC2_DEPLOY_PATH:-$HOME/cinemaseat}"
+            if [ ! -f "$DEPLOY_PATH/docker-compose.yml" ]; then
+              echo "docker-compose.yml not found in deploy path: $DEPLOY_PATH"
+              exit 1
+            fi
+            cd "$DEPLOY_PATH"
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
             export API_IMAGE WEB_IMAGE
             docker compose pull api web db redis gateway

@@ -314,10 +314,13 @@ On pushes to `main`, the CD workflow tests the API, publishes commit-addressed A
 
 Configure a GitHub `production` environment with:
 
-- secrets: `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY`, `EC2_DEPLOY_PATH`;
+- secrets: `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` (and optionally `EC2_DEPLOY_PATH`);
+- variable (optional alternative): `EC2_DEPLOY_PATH`;
 - variable: `DEPLOY_URL`.
 
 The target host needs Docker Compose, this repository's `docker-compose.yml`, production environment values, access to GHCR, and an appropriate ingress configuration. For a serious deployment, place TLS and a load balancer in front of the web tier, use managed PostgreSQL and Redis, rotate the gateway secret, and keep the API/web containers stateless.
+
+If `EC2_DEPLOY_PATH` is not configured, the deploy step falls back to `~/cinemaseat` on the EC2 host.
 
 ## Known limitations
 
