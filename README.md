@@ -4,7 +4,7 @@ CinemaSeat is a hackathon-ready movie ticket booking system designed to keep sea
 
 ## Deploy URLs
 
-- Local Compose UI: [http://localhost:3000](http://localhost:3000)
+- Local Compose UI (Vite + React, served by nginx): [http://localhost:3000](http://localhost:3000)
 - Local API/OpenAPI: [http://localhost:8000/docs](http://localhost:8000/docs)
 - Mock gateway: [http://localhost:9000/health](http://localhost:9000/health)
 - AWS production: `http://<EC2_PUBLIC_IP>:3000` (set the actual public URL as the GitHub `DEPLOY_URL` environment variable so it appears on each deployment)
@@ -13,7 +13,8 @@ CinemaSeat is a hackathon-ready movie ticket booking system designed to keep sea
 
 ```mermaid
 flowchart LR
-    Browser[Next.js web] -->|browse / hold / pay| API[FastAPI modular monolith]
+    Browser[Browser] -->|SPA + same-origin /api requests| Web[Vite React SPA<br/>non-root nginx :3000]
+    Web -->|proxy /api/*| API[FastAPI modular monolith]
     subgraph API
       Catalog[catalog module]
       Booking[booking module]
@@ -28,7 +29,7 @@ flowchart LR
     Payment --> Redis
 ```
 
-The API is a modular monolith: `catalog`, `booking`, and `payment` have separate routers, schemas, and services, but share one deployable and one database transaction boundary.
+The API is a modular monolith: `catalog`, `booking`, and `payment` have separate routers, schemas, and services, but share one deployable and one database transaction boundary. The web container serves the static Vite build and proxies `/api/*` to FastAPI, keeping browser traffic same-origin without widening API CORS.
 
 ## Start from a clean clone
 
@@ -40,7 +41,9 @@ cd cinemaseat
 docker compose up --build
 ```
 
-That single Compose command starts PostgreSQL, Redis, the required `asifmahmoud414/mock-gateway:latest` container, FastAPI, and Next.js. The API container runs migrations and the idempotent seed script before serving; no `.env` file or manual database step is required. Copy `.env.example` to `.env` only when you want to override the Compose defaults.
+That single Compose command starts PostgreSQL, Redis, the required `asifmahmoud414/mock-gateway:latest` container, FastAPI, and the Vite/React SPA on non-root nginx. The API container runs migrations and the idempotent seed script before serving; no `.env` file or manual database step is required. Copy `.env.example` to `.env` only when you want to override the Compose defaults.
+
+Compose passes `VITE_API_BASE_URL` as a web image build argument because Vite variables are compiled into the browser bundle. Its Compose default is `/api/v1`, which uses nginx's same-origin `/api/*` proxy. For standalone local Vite development, the source default remains `http://localhost:8000/api/v1`.
 
 The submission was also verified by cloning the public repository into a new `/tmp` directory and starting it under a new Compose project with no pre-existing volumes. All five services started, API and gateway health returned HTTP 200, and the fresh database contained 3 movies, 2 theatres, 4 showtimes, 80 seats, and Alembic revision `0002`.
 
@@ -256,7 +259,7 @@ api/
   migrations/     Alembic schema
   tests/          concurrency and idempotency tests
 loadtest/          host-side scenarios and raw measured results
-web/              minimal Next.js flow
+web/              Vite + React SPA, static nginx runtime, same-origin API proxy
 docker-compose.yml
 DECISIONS.md
 ```

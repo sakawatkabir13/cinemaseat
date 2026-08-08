@@ -72,14 +72,18 @@ services:
     image: ${WEB_IMAGE:-cinemaseat-web:local}
     build:
       context: ./web
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
     ports:
       - "3000:3000"
-    environment:
-      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:8000}
-      NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-CinemaSeat}
     depends_on:
       api:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--output-document=/dev/null", "http://127.0.0.1:3000/"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
     restart: unless-stopped
 
 volumes:
