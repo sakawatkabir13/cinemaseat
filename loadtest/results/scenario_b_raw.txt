@@ -1,26 +1,15 @@
 CinemaSeat Scenario B raw run
 generator=host bash/curl
 target=showtime:1 seat:8
-timeline_initial_at=2026-08-08T05:26:39.479140988Z status=AVAILABLE
-timeline_first_hold_at=2026-08-08T05:26:39.537837564Z http_status=201 hold_id=86fb7bf3-eeba-4b7a-8ce1-4147f9e2353a ttl_seconds=5 body={"hold_id":"86fb7bf3-eeba-4b7a-8ce1-4147f9e2353a","showtime_id":1,"seat_id":8,"status":"HELD","expires_at":"2026-08-08T05:26:44.515466Z","ttl_seconds":5}
-timeline_held_at=2026-08-08T05:26:39.541750819Z status=HELD
-timeline_after_expiry_at=2026-08-08T05:26:45.578260142Z waited_seconds=6 status=AVAILABLE
-timeline_second_hold_at=2026-08-08T05:26:45.604688165Z http_status=201 hold_id=449c1bd7-53eb-49a8-8fa5-758d517975f9 body={"hold_id":"449c1bd7-53eb-49a8-8fa5-758d517975f9","showtime_id":1,"seat_id":8,"status":"HELD","expires_at":"2026-08-08T05:26:50.592781Z","ttl_seconds":5}
-timeline_pay_accepted_at=2026-08-08T05:26:45.648702909Z http_status=202 payment_id=dec50f07-be6b-4ac3-a018-4b6ae4f2248c booking_ref=CS-223F4F8715A64113 body={"payment_id":"dec50f07-be6b-4ac3-a018-4b6ae4f2248c","booking_ref":"CS-223F4F8715A64113","status":"ACCEPTED","poll_url":"/api/v1/payments/dec50f07-be6b-4ac3-a018-4b6ae4f2248c"}
-timeline_terminal_at=2026-08-08T05:26:47.785211890Z payment_status=SUCCEEDED seat_status=BOOKED payment_body={"payment_id":"dec50f07-be6b-4ac3-a018-4b6ae4f2248c","booking_ref":"CS-223F4F8715A64113","gateway_payment_id":"pay_b290f813190d2ae6","status":"SUCCEEDED","amount":"450.00","currency":"BDT","booking_confirmed":true,"created_at":"2026-08-08T05:26:45.619025Z"}
+timeline_initial_at=2026-08-08T07:11:53.320673386Z status=AVAILABLE
+timeline_first_hold_at=2026-08-08T07:11:53.409818184Z http_status=201 hold_id=0bf65f06-17c1-4511-b8c9-c88f2a32cf37 ttl_seconds=5 body={"hold_id":"0bf65f06-17c1-4511-b8c9-c88f2a32cf37","showtime_id":1,"seat_id":8,"status":"HELD","expires_at":"2026-08-08T07:11:58.370441Z","ttl_seconds":5}
+timeline_held_at=2026-08-08T07:11:53.418999594Z status=HELD
+timeline_after_expiry_at=2026-08-08T07:11:59.508738909Z waited_seconds=6 status=AVAILABLE
+timeline_second_hold_at=2026-08-08T07:11:59.579353570Z http_status=201 hold_id=79d97d54-8158-4665-b934-e8a32275982c body={"hold_id":"79d97d54-8158-4665-b934-e8a32275982c","showtime_id":1,"seat_id":8,"status":"HELD","expires_at":"2026-08-08T07:12:04.549776Z","ttl_seconds":5}
+timeline_pay_accepted_at=2026-08-08T07:11:59.668910402Z http_status=202 payment_id=699057d7-e74c-491d-b0f6-c642d0234dc7 booking_ref=CS-73890D89C6174041 body={"payment_id":"699057d7-e74c-491d-b0f6-c642d0234dc7","booking_ref":"CS-73890D89C6174041","status":"ACCEPTED","poll_url":"/api/v1/payments/699057d7-e74c-491d-b0f6-c642d0234dc7"}
+timeline_terminal_at=2026-08-08T07:12:02.812451057Z payment_status=SUCCEEDED seat_status=BOOKED payment_body={"payment_id":"699057d7-e74c-491d-b0f6-c642d0234dc7","booking_ref":"CS-73890D89C6174041","gateway_payment_id":"pay_af6c5e16e3d0de7f","status":"SUCCEEDED","amount":"450.00","currency":"BDT","booking_confirmed":true,"created_at":"2026-08-08T07:11:59.615354Z"}
 summary_first_user_abandoned=true
 summary_expired_seat_became_available=true
 summary_second_user_hold_http_status=201
 summary_second_user_booking_confirmed=true
 summary_final_seat_status=BOOKED
-                  id                  |       customer_email        |  status  |          expires_at           
---------------------------------------+-----------------------------+----------+-------------------------------
- 86fb7bf3-eeba-4b7a-8ce1-4147f9e2353a | abandoning-user@example.com | HELD     | 2026-08-08 05:26:44.515466+00
- 449c1bd7-53eb-49a8-8fa5-758d517975f9 | booking-user@example.com    | CONSUMED | 2026-08-08 05:26:50.592781+00
-(2 rows)
-
-      reference      |      customer_email      |  status   | showtime_id | seat_id 
----------------------+--------------------------+-----------+-------------+---------
- CS-223F4F8715A64113 | booking-user@example.com | CONFIRMED |           1 |       8
-(1 row)
-
