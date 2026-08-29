@@ -62,7 +62,11 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           envs: API_IMAGE,WEB_IMAGE,GHCR_USERNAME,GHCR_TOKEN
           script: |
-            cd ${{ secrets.EC2_DEPLOY_PATH }}
+            set -eu
+            cd "${{ secrets.EC2_DEPLOY_PATH }}" || { echo "ERROR: EC2_DEPLOY_PATH secret is unset or invalid"; exit 1; }
+            if [ ! -f docker-compose.yml ]; then
+              echo "ERROR: no docker-compose.yml found in $(pwd)"; exit 1;
+            fi
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
             export API_IMAGE WEB_IMAGE
             docker compose pull api web db redis gateway
